@@ -167,7 +167,7 @@ a.focus:hover > svg {
   opacity: 0.8;
 }
 
-.toc-container a:hover .icons,
+.toc-container a:not(:where(.toc-controls *)):hover .icons,
 .toc-button:hover .icons {
   opacity: 1;
 }
@@ -535,7 +535,7 @@ a:visited {
   padding: 0;
 }
 
-.toc-container ul li a,
+.toc-container ul li a:not(:where(.toc-controls *)),
 .settings-panel .toc-button {
   align-items: center;
   background: transparent;
@@ -554,7 +554,7 @@ a:visited {
   width: 100%;
 }
 
-.toc-container ul li a .icons,
+.toc-container ul li a:not(:where(.toc-controls *)) .icons,
 .settings-panel .toc-button .icons {
   display: block;
   flex: none;
@@ -562,14 +562,14 @@ a:visited {
   position: static;
 }
 
-.toc-container ul li a:hover,
+.toc-container ul li a:not(:where(.toc-controls *)):hover,
 .settings-panel .toc-button:hover {
   background: var(--grey2);
 }
 
-.toc-container ul li a { color: var(--white); }
-.toc-container ul li a .icons { fill: currentColor; }
-.toc-container ul li a[aria-current="page"] { color: var(--color1); }
+.toc-container ul li a:not(:where(.toc-controls *)) { color: var(--white); }
+.toc-container ul li a:not(:where(.toc-controls *)) .icons { fill: currentColor; }
+.toc-container ul li a:not(:where(.toc-controls *))[aria-current="page"] { color: var(--color1); }
 
 .toc-open {
   display: flex;
