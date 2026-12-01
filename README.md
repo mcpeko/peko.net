@@ -269,3 +269,7 @@ licence in [LICENCE](LICENCE), matching Pekosoft. It applies to both code and
 content. This is not an MIT-licensed or open-source repository.
 
 All content, including images, photos, logos, data, audio, video and text, in this repository is copyright © Ole Peko Sørensen. All rights reserved. It may not be reused, copied, or redistributed without explicit permission.
+
+### External links
+
+Prefer a verified official website over social media for artist, label, venue, festival and organization links. Use social media as a fallback only when no official website is available; retain explicitly labelled social channels and individual event links.
