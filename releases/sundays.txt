@@ -1,4 +1,4 @@
-<a href="https://facebook.com/silentlab">Silentlab</a>
+<a href="https://silentlab.net">Silentlab</a>
 "Sundays"
 <a href="/fuzz_pop.php">Fuzz Pop</a>
 FP-004-CD
