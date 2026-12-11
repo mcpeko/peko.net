@@ -28,16 +28,6 @@ $periods = ['all' => 'All', 'upcoming' => 'Upcoming', 'previous' => 'Previous'];
 $view = $_GET['view'] ?? 'grid';
 $period = $_GET['period'] ?? 'all';
 $id = $_GET['a'] ?? null;
-$years = [];
-foreach ($entries as $candidate) {
-  if (isset($candidate['metadata']['event_date'])) $years[substr($candidate['metadata']['event_date'], 0, 4)] = true;
-}
-krsort($years, SORT_NUMERIC);
-$year = $_GET['year'] ?? 'all';
-if (!is_string($year) || ($year !== 'all' && !isset($years[$year]))) {
-  http_response_code(400);
-  $year = 'all';
-}
 if (!is_string($view) || !isset($views[$view])) {
   http_response_code(400);
   $view = 'grid';
@@ -49,11 +39,10 @@ if (!is_string($period) || !isset($periods[$period])) {
 $today = (new DateTimeImmutable('today', new DateTimeZone('Europe/Oslo')))->format('Y-m-d');
 $groups = ['upcoming' => [], 'previous' => []];
 foreach ($entries as $entry) {
-  if ($year !== 'all' && substr($entry['metadata']['event_date'] ?? '', 0, 4) !== $year) continue;
   $groups[($entry['metadata']['event_date'] ?? '') >= $today ? 'upcoming' : 'previous'][] = $entry;
 }
 $visible = $period === 'all' ? array_merge(...array_values($groups)) : $groups[$period];
-$overviewQuery = array_filter(['view' => $view, 'period' => $period, 'year' => $year], static fn ($value, $key) => $value !== ($key === 'view' ? 'grid' : 'all'), ARRAY_FILTER_USE_BOTH);
+$overviewQuery = array_filter(['view' => $view, 'period' => $period], static fn ($value, $key) => $value !== ($key === 'view' ? 'grid' : 'all'), ARRAY_FILTER_USE_BOTH);
 $event = null;
 $adjacent = [];
 if ($id !== null) {
@@ -107,14 +96,6 @@ $viewAction = $id === null ? "View: $viewLabel. Switch to " . $views[$nextView][
       <?php foreach ($periods as $value => $label): ?>
         <label><input type="radio" name="period" value="<?php echo $value; ?>"<?php if ($period === $value) echo ' checked'; ?>> <?php echo $label; ?></label>
       <?php endforeach; ?>
-      <label>Year:
-        <select name="year">
-          <option value="all">All years</option>
-          <?php foreach (array_keys($years) as $eventYear): ?>
-            <option value="<?php echo $eventYear; ?>"<?php if ((string) $eventYear === $year) echo ' selected'; ?>><?php echo $eventYear; ?></option>
-          <?php endforeach; ?>
-        </select>
-      </label>
       <noscript><button type="submit">Show events</button></noscript>
     </form>
     <p class="release-count"><?php echo count($visible) . (count($visible) === 1 ? ' event' : ' events'); ?></p>
