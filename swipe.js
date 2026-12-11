@@ -14,10 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
     '/event': '/events',
     '/event-entry': '/events',
     '/release': '/releases',
-    '/releases_details': '/releases',
     '/releases_grid': '/releases',
     '/disco': '/releases',
-    '/disco_details': '/releases',
     '/disco_grid': '/releases',
     '/disco_table': '/releases'
   };

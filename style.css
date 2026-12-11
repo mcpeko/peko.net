@@ -868,7 +868,7 @@ footer .images {
 .release-table-links p { display: inline; margin: 0; }
 .release-table-links p + p { margin-inline-start: 8px; }
 
-/* Events use the same Grid, Details and Table layout as Releases. */
+/* Events use the same Grid, List and Table layout as Releases. */
 .event-grid .section-entry { margin: 0; }
 .event-grid .event-grid-cover { width: min(100%, 220px); align-content: center; min-height: 96px; }
 .event-grid-cover svg { display: block; margin-inline: auto; }

@@ -20,8 +20,8 @@ try {
 }
 
 $views = [
-  'grid' => ['Grid', 'view_grid', 'details'],
-  'details' => ['Details', 'view_details', 'table'],
+  'grid' => ['Grid', 'view_grid', 'list'],
+  'list' => ['List', 'view_list', 'table'],
   'table' => ['Table', 'view_table', 'grid'],
 ];
 $periods = ['all' => 'All', 'upcoming' => 'Upcoming', 'previous' => 'Previous'];
@@ -108,10 +108,10 @@ $viewAction = $id === null ? "View: $viewLabel. Switch to " . $views[$nextView][
         <?php if (!$groupEntries): ?>
           <p class="release-count content-frame">No <?php echo $group; ?> events.</p>
         <?php else: ?>
-          <div class="release-grid event-grid<?php if ($view === 'details') echo ' release-list'; ?>">
+          <div class="release-grid event-grid<?php if ($view === 'list') echo ' release-list'; ?>">
           <?php foreach ($groupEntries as $entry): ?>
             <?php $eventEntryHref = eventUrl(['a' => $entry['id']] + $overviewQuery); ?>
-            <?php if ($view === 'details'): ?>
+            <?php if ($view === 'list'): ?>
               <?php require __DIR__ . '/event-entry.php'; ?>
             <?php else: ?>
               <article class="release-card colored">

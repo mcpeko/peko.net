@@ -97,7 +97,7 @@ try {
 $view = $_GET['view'] ?? 'grid';
 $types = ['physical' => 'Physical', 'digital' => 'Digital', 'all' => 'All'];
 $type = $_GET['type'] ?? 'all';
-if (!is_string($view) || !in_array($view, ['grid', 'details', 'table'], true)) {
+if (!is_string($view) || !in_array($view, ['grid', 'list', 'table'], true)) {
   http_response_code(400);
   $view = 'grid';
 }
@@ -135,8 +135,8 @@ if ($requestedId !== null) {
   if ($query) $canonicalUrl .= '?' . http_build_query($query);
 }
 $views = [
-  'grid' => ['Grid', 'view_grid', 'details'],
-  'details' => ['Details', 'view_details', 'table'],
+  'grid' => ['Grid', 'view_grid', 'list'],
+  'list' => ['List', 'view_list', 'table'],
   'table' => ['Table', 'view_table', 'grid'],
 ];
 [$viewLabel, $viewIcon, $nextView] = $views[$view];
@@ -175,7 +175,7 @@ $pageTitle = 'MC Peko - ' . $title;
     <?php if ($view === 'table' && $visibleEntries): ?>
       <?php require __DIR__ . '/releases-table.php'; ?>
     <?php elseif ($view !== 'table'): ?>
-    <div class="release-grid<?php if ($view === 'details') echo ' release-list'; ?>">
+    <div class="release-grid<?php if ($view === 'list') echo ' release-list'; ?>">
       <?php foreach ($visibleEntries as $entry): ?>
         <article class="release-card colored">
           <?php if (isset($entry['image'])): ?>
@@ -185,7 +185,7 @@ $pageTitle = 'MC Peko - ' . $title;
             <h2><a href="<?php echo releaseUrl($entry); ?>"><?php echo releaseEscape('"' . $entry['title'] . '"'); ?></a></h2>
             <p><?php echo releaseArtist($entry, $websites); ?></p>
             <?php releaseLinks($entry); ?>
-            <?php if ($view === 'details') releaseMetadata($entry, $websites); ?>
+            <?php if ($view === 'list') releaseMetadata($entry, $websites); ?>
           </div>
         </article>
       <?php endforeach; ?>
