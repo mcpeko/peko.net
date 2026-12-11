@@ -11,7 +11,7 @@
       foreach ([
         ['/', 'Home', 'home'],
         ['/lofi', 'Lofi hip hop', 'cassette'],
-        ['/playlists', 'Playlists', 'view_list'],
+        ['/playlists', 'Playlists', 'turntable'],
         ['/bands', 'Bands', 'band'],
         ['/releases', 'Releases', 'lp'],
         ['/remixes', 'Remixes', 'customize'],

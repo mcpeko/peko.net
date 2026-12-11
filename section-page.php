@@ -2,7 +2,7 @@
 $sections = [
   'playlists' => [
     'title' => 'Playlists',
-    'icon' => 'view_list'
+    'icon' => 'turntable'
   ],
   'bands' => [
     'title' => 'Bands',
