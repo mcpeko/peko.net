@@ -229,8 +229,9 @@ or section is needed. Preserve IDs when updating titles or metadata.
 ## Archived events and releases
 
 The Events page retains the current event and includes 37 archived performances.
-The Releases page contains 26 release editions in the same Grid and Details
-layout as Howlin' of the Wolf. Records keep their existing order, metadata
+The Releases page contains 26 release editions in Grid (default), Details and
+Table views. One button cycles the three views. Table uses 16 px text, sortable
+headers and resizable columns; narrow screens scroll the table horizontally. Records keep their existing order, metadata
 and service links. The navigation and homepage link to both sections.
 Each release has a `/releases?a=<id>` page with wraparound Previous/Next arrows
 and a cover preview. Documented tracklists in `data/release-tracklists.json`

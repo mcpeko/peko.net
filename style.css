@@ -772,9 +772,6 @@ footer .images {
 
 /* END OF FILE */
 
-.release-views { display: flex; gap: 12px; }
-.release-views a { display: flex; }
-.release-views a[aria-current="page"] .icons { fill: var(--color1); }
 .release-count { background: var(--black); margin: 16px auto; max-width: var(--maxwidth); padding: 8px 10px; }
 .release-grid {
   display: grid;
@@ -811,7 +808,7 @@ footer .images {
 .release-tracklist li { overflow-wrap: anywhere; }
 .release-heading { gap: 8px; }
 .release-heading h1 { min-width: 0; overflow-wrap: anywhere; }
-.release-views { flex-shrink: 0; }
+.release-view { display: flex; flex: none; }
 .release-navigation { display: flex; gap: 16px; justify-content: center; margin: 16px auto; }
 .release-navigation a { display: block; }
 .release-page > .release-metadata, .release-description { padding-inline: 12px; overflow-wrap: anywhere; }
@@ -825,3 +822,44 @@ footer .images {
   .release-full-cover { margin: 0 auto; max-width: none; width: 100%; }
   .release-tracklist { padding-inline: 10px; }
 }
+
+.release-table-scroll {
+  margin: 16px auto;
+  max-width: var(--maxwidth);
+  overflow-x: auto;
+  width: 100%;
+}
+
+.release-table {
+  font-size: 16px;
+  width: max(100%, 1160px);
+  text-align: left;
+}
+
+.release-table td,
+.release-table th {
+  padding: 4px 8px;
+  text-overflow: ellipsis;
+}
+
+.release-table th:first-child { width: 64px; }
+.release-table th:nth-child(2) { width: 225px; }
+.release-table th:nth-child(3) { width: 150px; }
+.release-table th:nth-child(8) { width: 70px; }
+.release-table th:nth-child(9) { width: 90px; }
+.release-table th:nth-child(11) { width: 150px; }
+
+.release-table th button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+
+.release-table-cover { text-align: center; }
+.release-table-cover img { display: inline-block; object-fit: cover; vertical-align: middle; }
+.release-table-links p { display: inline; margin: 0; }
+.release-table-links p + p { margin-inline-start: 8px; }
