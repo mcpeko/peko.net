@@ -92,7 +92,7 @@ $viewAction = $id === null ? "View: $viewLabel. Switch to " . $views[$nextView][
   <main>
   <?php if ($id === null): ?>
     <form class="release-filter padded colored" action="/events" method="get" aria-label="Event period">
-      <input type="hidden" name="view" value="<?php echo $view; ?>">
+      <?php if ($view !== 'grid'): ?><input type="hidden" name="view" value="<?php echo $view; ?>"><?php endif; ?>
       <?php foreach ($periods as $value => $label): ?>
         <label><input type="radio" name="period" value="<?php echo $value; ?>"<?php if ($period === $value) echo ' checked'; ?>> <?php echo $label; ?></label>
       <?php endforeach; ?>
