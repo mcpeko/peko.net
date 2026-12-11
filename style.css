@@ -840,7 +840,7 @@ footer .images {
 .release-table th {
   padding: 4px 8px;
   text-align: left;
-  text-overflow: ellipsis;
+  text-overflow: clip;
 }
 
 .release-table th:first-child { width: 64px; }
