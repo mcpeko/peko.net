@@ -241,6 +241,10 @@ appear on those pages; multi-track records without a verified list omit it.
 Releases has a Physical/Digital/All radio filter, defaulting to All. Editions
 marked `digital` are digital; the imported vinyl and CD editions are physical.
 Filtering and view selection are in the URL, and switching views keeps the filter.
+Lofi Hip Hop (`/lofi`) and Remixes (`/remixes`) reuse the same Grid (default),
+List, Table and individual release layout. Both catalogs are digital-only and
+omit the format filter. Show known BPM and key on Grid cards, in List and Table,
+and on individual pages. Unknown values stay blank rather than being estimated.
 Hornorkesteret's `Jehovas vinter` uses a PNG export of the supplied local front
 cover and credits from the album production notes. Its 2019 release year is
 confirmed by the band's discography; no exact release day is assumed. The local

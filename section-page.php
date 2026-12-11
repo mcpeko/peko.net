@@ -1,10 +1,5 @@
 <?php
 $sections = [
-  'lofi-hip-hop' => [
-    'path' => 'lofi',
-    'title' => 'Lofi hip hop',
-    'icon' => 'cassette'
-  ],
   'playlists' => [
     'title' => 'Playlists',
     'icon' => 'view_list'
@@ -12,10 +7,6 @@ $sections = [
   'bands' => [
     'title' => 'Bands',
     'icon' => 'band'
-  ],
-  'remixes' => [
-    'title' => 'Remixes',
-    'icon' => 'customize'
   ],
   'music-videos' => [
     'path' => 'music_videos',

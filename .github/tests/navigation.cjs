@@ -82,3 +82,53 @@ test('events cycle three views, retain filters, and open individual events', () 
   assert.match(render({ a: 'missing' }), /<!-- status:404 -->/);
   assert.match(render({ period: ['previous'] }), /<!-- status:400 -->/);
 });
+
+test('digital catalogs share the release browser and preserve musical metadata', () => {
+  const root = path.join(__dirname, '..', '..');
+  const catalogues = [
+    ['lofi', 7, 'why-hip-hop-doesnt-suck-in-22', 'dreams', 'moonlight-shadow'],
+    ['remixes', 3, 'the-day-we-spent-in-spain', 'the-funeral', 'lonesome-town'],
+  ];
+  for (const [page, count, first, last, second] of catalogues) {
+    const render = (query = {}) => {
+      const script = '$_SERVER["DOCUMENT_ROOT"] = $argv[1]; $_SERVER["REQUEST_URI"] = "/" . $argv[2]; $_GET = json_decode($argv[3], true); require $argv[1] . "/" . $argv[2] . ".php"; echo "<!-- status:" . (http_response_code() ?: 200) . " -->";';
+      return execFileSync('php', ['-r', script, root, page, JSON.stringify(query)], { encoding: 'utf8' });
+    };
+    const grid = render({ type: 'physical' });
+    assert.ok(grid.includes(`/${page}?view=list" aria-label="View: Grid. Switch to List"`));
+    assert.ok(grid.includes(`class="release-count content-frame">${count} releases`));
+    assert.equal([...grid.matchAll(/class="release-card colored"/g)].length, count);
+    assert.doesNotMatch(grid, /name="type"|class="release-filter"/);
+    assert.ok(grid.includes(`/${page}?a=${first}`));
+    const list = render({ view: 'list' });
+    assert.ok(list.includes(`/${page}?view=table" aria-label="View: List. Switch to Table"`));
+    assert.match(list, /class="release-grid release-list"/);
+    assert.match(list, /<\/svg>Edition<\/dt><dd>digital<\/dd>/);
+    const table = render({ view: 'table' });
+    assert.ok(table.includes(`id="${page}-table"`));
+    assert.ok(table.includes(`/${page}?view=grid" aria-label="View: Table. Switch to Grid"`));
+    assert.match(table, /data-column-key="bpm" data-sort-type="number"/);
+    assert.match(table, /data-column-key="key" data-sort-type="text"/);
+    assert.match(table, /width="16" height="16"/);
+    const detail = render({ a: first });
+    assert.ok(detail.includes(`/${page}?a=${last}" aria-label="Previous release"`));
+    assert.ok(detail.includes(`/${page}?a=${second}" aria-label="Next release"`));
+    assert.ok(detail.includes(`https://peko.net/${page}?a=${first}`));
+    assert.match(detail, /<\/svg>Spotify<\/dt><dd>/);
+    assert.match(render({ a: 'missing' }), /<!-- status:404 -->/);
+    if (page === 'lofi') {
+      assert.match(grid, /80 BPM · Key G/);
+      for (const html of [list, detail]) {
+        assert.match(html, /<\/svg>BPM<\/dt><dd>80<\/dd>/);
+        assert.match(html, /<\/svg>Key<\/dt><dd>G<\/dd>/);
+      }
+      assert.match(table, /data-sort-value="80" title="80">80<\/td>/);
+      assert.match(table, /data-sort-value="C#" title="C#">C#<\/td>/);
+      assert.doesNotMatch(render({ a: 'cannabis' }), /<\/svg>(BPM|Key)<\/dt>/);
+    } else {
+      assert.match(detail, /<\/svg>Remixed by<\/dt>/);
+      assert.match(table, /data-column-key="remixed_by"/);
+      assert.doesNotMatch(detail, /<\/svg>(BPM|Key)<\/dt>/);
+    }
+  }
+});

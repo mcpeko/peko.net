@@ -12,9 +12,16 @@ $columns = [
   'label' => ['Label', 'text'],
   'links' => ['Links', null],
 ];
+if ($digitalOnly) {
+  $columns = array_slice($columns, 0, 4, true)
+    + ['bpm' => ['BPM', 'number'], 'key' => ['Key', 'text']]
+    + array_intersect_key($columns, array_flip(['duration_ms', 'label']))
+    + ($catalogSection === 'remixes' ? ['remixed_by' => ['Remixed by', 'text']] : [])
+    + ['links' => $columns['links']];
+}
 ?>
-<div class="table-scroll release-table-scroll" role="region" aria-label="Releases table" tabindex="0">
-  <table class="release-table resizable-columns sortable" id="releases-table">
+<div class="table-scroll release-table-scroll" role="region" aria-label="<?php echo releaseEscape($catalogTitle . ' table'); ?>" tabindex="0">
+  <table class="release-table resizable-columns sortable<?php if ($digitalOnly) echo ' digital-release-table'; ?>" id="<?php echo releaseEscape(ltrim($catalogPath, '/') . '-table'); ?>">
     <thead>
       <tr>
         <?php foreach ($columns as $key => [$label, $sort]): ?>
@@ -28,17 +35,17 @@ $columns = [
       <?php foreach ($visibleEntries as $entry): ?>
         <tr>
           <td class="release-table-cover">
-            <?php if (isset($entry['image'])): ?><a href="<?php echo releaseUrl($entry); ?>"><img src="<?php echo releaseEscape($entry['image']); ?>" alt="<?php echo releaseEscape($entry['title'] . ' cover'); ?>" loading="lazy" width="16" height="16"></a><?php endif; ?>
+            <?php if (isset($entry['image'])): ?><a href="<?php echo releaseUrl($entry, $catalogPath); ?>"><img src="<?php echo releaseEscape($entry['image']); ?>" alt="<?php echo releaseEscape($entry['title'] . ' cover'); ?>" loading="lazy" width="16" height="16"></a><?php endif; ?>
           </td>
-          <td title="<?php echo releaseEscape($entry['title']); ?>"><a href="<?php echo releaseUrl($entry); ?>"><?php echo releaseEscape('"' . $entry['title'] . '"'); ?></a></td>
+          <td title="<?php echo releaseEscape($entry['title']); ?>"><a href="<?php echo releaseUrl($entry, $catalogPath); ?>"><?php echo releaseEscape('"' . $entry['title'] . '"'); ?></a></td>
           <td title="<?php echo releaseEscape(implode(', ', $entry['metadata']['artists'] ?? [])); ?>"><?php echo releaseArtist($entry, $websites); ?></td>
           <?php foreach (array_slice(array_keys($columns), 3, -1) as $key): ?>
             <?php
             $value = $entry['metadata'][$key] ?? null;
-            $display = $value === null ? '' : formatEntryMetadata($key, $value);
+            $display = is_array($value) ? implode(', ', $value) : ($value === null ? '' : formatEntryMetadata($key, $value));
             $sortValue = match ($key) {
               'release_date' => $value === null ? '' : str_pad(str_replace('-', '', $value), 8, '0'),
-              'track_count', 'duration_ms' => (string) ($value ?? ''),
+              'track_count', 'duration_ms', 'bpm' => (string) ($value ?? ''),
               default => $display,
             };
             ?>

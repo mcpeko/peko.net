@@ -165,9 +165,10 @@ function resetSettings() {
   }
 
   // These pages also read their view and filters from the URL.
-  if (/^\/(events?|releases?)(?:\.php)?\/?$/.test(window.location.pathname)) {
+  if (/^\/(events?|releases?|lofi|remixes)(?:\.php)?\/?$/.test(window.location.pathname)) {
     const url = new URL(window.location.href);
-    const filters = url.pathname.startsWith('/event') ? ['view', 'period', 'year'] : ['view', 'type'];
+    const filters = url.pathname.startsWith('/event') ? ['view', 'period', 'year']
+      : url.pathname.startsWith('/release') ? ['view', 'type'] : ['view'];
     if (filters.some(key => url.searchParams.has(key))) {
       filters.forEach(key => url.searchParams.delete(key));
       window.location.replace(url.href);

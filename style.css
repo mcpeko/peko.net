@@ -849,6 +849,12 @@ footer .images {
 .release-table th:nth-child(8) { width: 70px; }
 .release-table th:nth-child(9) { width: 90px; }
 .release-table th:nth-child(11) { width: 150px; }
+.digital-release-table { width: max(100%, 960px); }
+.digital-release-table th[data-column-key="bpm"],
+.digital-release-table th[data-column-key="key"] { width: 80px; }
+.digital-release-table th[data-column-key="duration_ms"] { width: 96px; }
+.digital-release-table th[data-column-key="label"],
+.digital-release-table th[data-column-key="links"] { width: 115px; }
 
 .release-table th button {
   appearance: none;
