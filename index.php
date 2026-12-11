@@ -27,7 +27,7 @@ try {
 
   <?php require($_SERVER['DOCUMENT_ROOT'] . "/toc.php"); ?>
 
-  <div class="page-introduction padded center-on-medium-screen colored">
+  <div class="page-introduction padded center-on-medium-screen colored content-frame">
     Hi. I'm MC Peko or DJ Peko or Ole Peko Sørensen. Most of the time I make lofi beats on my phone.
   </div>
 
@@ -39,7 +39,7 @@ try {
       ?>
     <?php endif; ?>
 
-  <section class="label-feature padded colored">
+  <section class="label-feature padded colored content-frame">
     <a href="https://fuzzpop.no" title="Fuzz Pop">
       <img class="label-logo" src="/img/fuzz_pop.svg" alt="Fuzz Pop">
     </a>

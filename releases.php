@@ -171,7 +171,7 @@ $pageTitle = 'MC Peko - ' . $title;
       <?php endforeach; ?>
       <noscript><button type="submit">Show releases</button></noscript>
     </form>
-    <p class="release-count"><?php echo $releaseCount . ($releaseCount === 1 ? ' release' : ' releases'); ?></p>
+    <p class="release-count content-frame"><?php echo $releaseCount . ($releaseCount === 1 ? ' release' : ' releases'); ?></p>
     <?php if ($view === 'table' && $visibleEntries): ?>
       <?php require __DIR__ . '/releases-table.php'; ?>
     <?php elseif ($view !== 'table'): ?>
@@ -191,7 +191,7 @@ $pageTitle = 'MC Peko - ' . $title;
       <?php endforeach; ?>
     </div>
     <?php endif; ?>
-    <?php if ($releaseCount === 0): ?><p>No releases found.</p><?php endif; ?>
+    <?php if ($releaseCount === 0): ?><p class="release-count content-frame">No releases found.</p><?php endif; ?>
   <?php elseif ($release !== null): ?>
     <nav class="release-navigation" aria-label="Release navigation">
       <a href="<?php echo releaseUrl($previous); ?>" aria-label="Previous release" title="Show previous release"><svg class="icons" aria-hidden="true"><use href="/icons.svg#chevron_left"></use></svg></a>
@@ -218,7 +218,7 @@ $pageTitle = 'MC Peko - ' . $title;
       <?php endif; ?>
     </article>
   <?php else: ?>
-    <section class="standard colored"><p>Release not found.</p><p><a href="/releases">Show releases</a></p></section>
+    <section class="standard colored content-frame"><p>Release not found.</p><p><a href="/releases">Show releases</a></p></section>
   <?php endif; ?>
   </main>
   <?php require __DIR__ . '/footer.php'; ?>

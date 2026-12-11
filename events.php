@@ -98,7 +98,7 @@ $viewAction = $id === null ? "View: $viewLabel. Switch to " . $views[$nextView][
       <?php endforeach; ?>
       <noscript><button type="submit">Show events</button></noscript>
     </form>
-    <p class="release-count"><?php echo count($visible) . (count($visible) === 1 ? ' event' : ' events'); ?></p>
+    <p class="release-count content-frame"><?php echo count($visible) . (count($visible) === 1 ? ' event' : ' events'); ?></p>
     <?php if ($view === 'table' && $visible): ?>
       <?php require __DIR__ . '/events-table.php'; ?>
     <?php elseif ($view !== 'table'): ?>
@@ -106,7 +106,7 @@ $viewAction = $id === null ? "View: $viewLabel. Switch to " . $views[$nextView][
         <?php if ($period !== 'all' && $period !== $group) continue; ?>
         <div class="event-group-heading padded"><h2><?php echo $periods[$group]; ?></h2></div>
         <?php if (!$groupEntries): ?>
-          <p class="release-count">No <?php echo $group; ?> events.</p>
+          <p class="release-count content-frame">No <?php echo $group; ?> events.</p>
         <?php else: ?>
           <div class="release-grid event-grid<?php if ($view === 'details') echo ' release-list'; ?>">
           <?php foreach ($groupEntries as $entry): ?>
@@ -135,7 +135,7 @@ $viewAction = $id === null ? "View: $viewLabel. Switch to " . $views[$nextView][
         <?php endif; ?>
       <?php endforeach; ?>
     <?php else: ?>
-      <p class="release-count">No events found.</p>
+      <p class="release-count content-frame">No events found.</p>
     <?php endif; ?>
   <?php elseif ($event !== null): ?>
     <?php if ($adjacent): ?>
@@ -147,7 +147,7 @@ $viewAction = $id === null ? "View: $viewLabel. Switch to " . $views[$nextView][
     <?php endif; ?>
     <?php $entry = $event; $isEventPage = true; require __DIR__ . '/event-entry.php'; ?>
   <?php else: ?>
-    <p class="release-count">Event not found. <a href="/events">Show events</a></p>
+    <p class="release-count content-frame">Event not found. <a href="/events">Show events</a></p>
   <?php endif; ?>
   </main>
   <?php require __DIR__ . '/footer.php'; ?>
