@@ -839,6 +839,7 @@ footer .images {
 .release-table td,
 .release-table th {
   padding: 4px 8px;
+  text-align: left;
   text-overflow: ellipsis;
 }
 
@@ -859,7 +860,10 @@ footer .images {
   padding: 0;
 }
 
-.release-table-cover { text-align: center; }
+.release-table :is(.release-table-cover, .release-table-links, th[data-column-key="cover"], th[data-column-key="poster"], th[data-column-key="links"]) {
+  text-align: center;
+}
+.event-table .release-table-cover svg { margin-inline: 0; }
 .release-table-cover img { display: inline-block; object-fit: cover; vertical-align: middle; }
 .release-table-links p { display: inline; margin: 0; }
 .release-table-links p + p { margin-inline-start: 8px; }
