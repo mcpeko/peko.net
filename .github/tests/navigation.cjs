@@ -48,3 +48,32 @@ test('release browser filters 26 editions and preserves cover and navigation lin
   assert.match(render({ a: 'missing' }), /<!-- status:404 -->/);
   assert.match(render({ type: ['physical'] }), /<!-- status:400 -->/);
 });
+
+
+test('events cycle three views, retain filters, and open individual events', () => {
+  const root = path.join(__dirname, '..', '..');
+  const render = (query = {}) => {
+    const script = '$_SERVER["DOCUMENT_ROOT"] = $argv[1]; $_SERVER["REQUEST_URI"] = "/events"; $_GET = json_decode($argv[2], true); require $argv[1] . "/events.php"; echo "<!-- status:" . (http_response_code() ?: 200) . " -->";';
+    return execFileSync('php', ['-r', script, root, JSON.stringify(query)], { encoding: 'utf8' });
+  };
+  const grid = render();
+  assert.match(grid, /href="\/events\?view=details" aria-label="View: Grid\. Switch to Details"/);
+  assert.match(grid, /class="release-grid event-grid"/);
+  assert.match(grid, /class="release-count">38 events/);
+  const details = render({ view: 'details', period: 'previous', year: '2018' });
+  assert.match(details, /href="\/events\?view=table&amp;period=previous&amp;year=2018" aria-label="View: Details\. Switch to Table"/);
+  assert.match(details, /<dl class="entry-metadata">/);
+  assert.match(details, /\/events\?a=archive-2018-07-27&amp;view=details&amp;period=previous&amp;year=2018/);
+  const table = render({ view: 'table', period: 'previous', year: '2018' });
+  assert.match(table, /href="\/events\?view=grid&amp;period=previous&amp;year=2018" aria-label="View: Table\. Switch to Grid"/);
+  assert.match(table, /class="release-table event-table resizable-columns sortable" id="events-table"/);
+  assert.match(table, /data-sort-value="20180727"/);
+  assert.doesNotMatch(table, /a=archive-2017/);
+  const event = render({ a: 'archive-2018-07-27', view: 'table', period: 'previous', year: '2018' });
+  assert.match(event, /href="\/events\?view=table&amp;period=previous&amp;year=2018" aria-label="Back to Events"/);
+  assert.match(event, /href="\/events\?a=archive-2018-07-07&amp;view=table&amp;period=previous&amp;year=2018" aria-label="Next event"/);
+  assert.match(event, /aria-label="Previous event"/);
+  assert.match(event, /facebook\.com\/events\/483920598735115/);
+  assert.match(render({ a: 'missing' }), /<!-- status:404 -->/);
+  assert.match(render({ year: ['2018'] }), /<!-- status:400 -->/);
+});

@@ -2,7 +2,7 @@
 $displayTitle = $entry['title'];
 $eventType = (['concert' => 'Concert', 'DJ' => 'DJ set'][$entry['description'] ?? ''] ?? $entry['description'] ?? null);
 ?>
-<article class="section-entry padded colored">
+<article class="section-entry padded colored<?php if (!empty($isEventPage)) echo ' event-page'; ?>">
   <?php if (isset($entry['image'])): ?>
     <?php if (isset($entry['poster_url'])): ?>
       <a class="entry-cover-link" href="<?php echo htmlspecialchars($entry['poster_url'], ENT_QUOTES, 'UTF-8'); ?>">
@@ -19,12 +19,17 @@ $eventType = (['concert' => 'Concert', 'DJ' => 'DJ set'][$entry['description'] ?
   <?php endif; ?>
   <div class="entry-text">
     <h2>
-      <?php if (isset($entry['url'])): ?>
+      <?php if (isset($eventEntryHref)): ?>
+        <a href="<?php echo eventEscape($eventEntryHref); ?>"><?php echo eventEscape($displayTitle); ?></a>
+      <?php elseif (isset($entry['url'])): ?>
         <a href="<?php echo htmlspecialchars(entryLinkUrl($entry['url']), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($displayTitle, ENT_QUOTES, 'UTF-8'); ?></a>
       <?php else: ?>
         <?php echo renderEntryLinkedText($displayTitle, $entry['links'] ?? []); ?>
       <?php endif; ?>
     </h2>
+    <?php if ((isset($eventEntryHref) || !empty($isEventPage)) && isset($entry['url'])): ?>
+      <p><?php echo renderEntryLink(entryLinkUrl($entry['url']) === '/' ? 'Artist website' : 'Event link', $entry['url']); ?></p>
+    <?php endif; ?>
     <?php if (isset($entry['description']) && $eventType === null): ?>
       <p><?php echo renderEntryLinkedText($entry['description'], $entry['links'] ?? []); ?></p>
     <?php endif; ?>

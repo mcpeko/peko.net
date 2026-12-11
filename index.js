@@ -169,7 +169,7 @@ function resetSettings() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.release-filter input[type="radio"]').forEach(input => {
+  document.querySelectorAll('.release-filter :is(input[type="radio"], select)').forEach(input => {
     input.addEventListener('change', () => input.form.requestSubmit());
   });
 

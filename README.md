@@ -228,7 +228,9 @@ or section is needed. Preserve IDs when updating titles or metadata.
 
 ## Archived events and releases
 
-The Events page retains the current event and includes 37 archived performances.
+Events uses Grid (default), Details and Table views on one View button. The period
+and year filters also carry through individual event links and previous/next navigation.
+Existing records, posters and links are unchanged.
 The Releases page contains 26 release editions in Grid (default), Details and
 Table views. One button cycles the three views. Table uses 16 px text, sortable
 headers and resizable columns; narrow screens scroll the table horizontally. Records keep their existing order, metadata
