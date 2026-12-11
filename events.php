@@ -85,7 +85,7 @@ $viewAction = $id === null ? "View: $viewLabel. Switch to " . $views[$nextView][
   <div class="top-line release-heading">
     <svg class="icons" aria-hidden="true"><use href="/icons.svg#calendar"></use></svg>
     <h1><?php echo eventEscape($title); ?></h1>
-    <a class="release-view" href="<?php echo eventEscape($viewHref); ?>" aria-label="<?php echo eventEscape($viewAction); ?>" title="<?php echo $id === null ? 'View' : 'Back to Events'; ?>">
+    <a data-view-control class="release-view" href="<?php echo eventEscape($viewHref); ?>" aria-label="<?php echo eventEscape($viewAction); ?>" title="<?php echo $id === null ? 'View' : 'Back to Events'; ?>">
       <svg class="icons" aria-hidden="true"><use href="/icons.svg#<?php echo $viewIcon; ?>"></use></svg>
     </a>
   </div>

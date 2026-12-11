@@ -158,7 +158,7 @@ $pageTitle = 'MC Peko - ' . $title;
   <div class="top-line release-heading">
     <svg class="icons" aria-hidden="true"><use href="/icons.svg#lp"></use></svg>
     <h1><?php echo releaseEscape($title); ?></h1>
-    <a class="release-view" href="<?php echo releaseEscape('/releases?view=' . $viewTarget . $filterQuery); ?>" aria-label="<?php echo releaseEscape($viewAction); ?>" title="View">
+    <a data-view-control class="release-view" href="<?php echo releaseEscape('/releases?view=' . $viewTarget . $filterQuery); ?>" aria-label="<?php echo releaseEscape($viewAction); ?>" title="View">
       <svg class="icons" aria-hidden="true"><use href="/icons.svg#<?php echo $viewIcon; ?>"></use></svg>
     </a>
   </div>
