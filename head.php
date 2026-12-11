@@ -1,7 +1,8 @@
 <?php
 $pageTitle = isset($pageTitle) ? $pageTitle : 'MC Peko';
 $canonicalUrl = isset($canonicalUrl) ? $canonicalUrl : 'https://peko.net';
-$ogImageSize = getimagesize(__DIR__ . '/img/peko_photo_small.png');
+$pageOgImage = $pageOgImage ?? '/img/peko_photo_small.png';
+$ogImageSize = getimagesize(__DIR__ . $pageOgImage);
 ?>
 <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></title>
 <meta charset="utf-8">
@@ -14,8 +15,10 @@ $ogImageSize = getimagesize(__DIR__ . '/img/peko_photo_small.png');
 <meta property="og:title" content="<?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?>">
 <meta property="og:type" content="website">
 <meta property="og:url" content="<?php echo htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8'); ?>">
-<meta property="og:image" content="https://peko.net/img/peko_photo_small.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="<?php echo htmlspecialchars('https://peko.net' . $pageOgImage, ENT_QUOTES, 'UTF-8'); ?>">
+<?php if ($ogImageSize !== false): ?>
+<meta property="og:image:type" content="<?php echo htmlspecialchars($ogImageSize['mime'], ENT_QUOTES, 'UTF-8'); ?>">
+<?php endif; ?>
 <?php if ($ogImageSize !== false): ?>
 <meta property="og:image:width" content="<?php echo $ogImageSize[0]; ?>">
 <meta property="og:image:height" content="<?php echo $ogImageSize[1]; ?>">

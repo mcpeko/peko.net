@@ -53,7 +53,8 @@ with the local image configured in `data/site_ui.json`.
 ## Notes
 
 The standardized deployment workflow reads `.ftpignore` and recovers changes
-since the last successful upload. Existing `FTP_SERVER`, `FTP_USERNAME`,
+since the last successful upload in main’s first-parent history, not the
+run whose status was updated most recently. Existing `FTP_SERVER`, `FTP_USERNAME`,
 `FTP_PASSWORD` secrets are accepted as SFTP compatibility
 aliases. Prefer `SFTP_HOST`, `SFTP_USERNAME`, `SFTP_PASSWORD`,
 and optional `SFTP_PORT` (22 by default).
@@ -228,12 +229,15 @@ or section is needed. Preserve IDs when updating titles or metadata.
 ## Archived events and releases
 
 The Events page retains the current event and includes 37 archived performances.
-The Releases page contains 26 release editions. Both use the shared section
-renderer, metadata icons and links, with newest dates first. The navigation and
-homepage link to both pages.
+The Releases page contains 26 release editions in the same Grid and Details
+layout as Howlin' of the Wolf. Records keep their existing order, metadata
+and service links. The navigation and homepage link to both sections.
+Each release has a `/releases?a=<id>` page with wraparound Previous/Next arrows
+and a cover preview. Documented tracklists in `data/release-tracklists.json`
+appear on those pages; multi-track records without a verified list omit it.
 Releases has a Physical/Digital/All radio filter, defaulting to All. Editions
 marked `digital` are digital; the imported vinyl and CD editions are physical.
-Filtering preserves the record order and does not change saved site settings.
+Filtering and view selection are in the URL, and switching views keeps the filter.
 Hornorkesteret's `Jehovas vinter` uses a PNG export of the supplied local front
 cover and credits from the album production notes. Its 2019 release year is
 confirmed by the band's discography; no exact release day is assumed. The local

@@ -1,0 +1,137 @@
+{
+  "tired-old-girl": {
+    "heading": "Tracklist",
+    "source": "https://open.spotify.com/album/0dQKtD9Wc7yIQVo8XQtc6e",
+    "tracks": [
+      {
+        "title": "Tired old girl",
+        "duration": "02:51"
+      }
+    ]
+  },
+  "please-dont-listen": {
+    "heading": "Tracklist",
+    "source": "DC-010 vinyl labels, sides A and B",
+    "spotify": "https://open.spotify.com/album/6gusCOcBGn44ESza6RyFFk",
+    "tracks": [
+      {
+        "title": "Please don't listen",
+        "duration": "03:37"
+      },
+      {
+        "title": "The caretaker",
+        "duration": "03:48"
+      }
+    ]
+  },
+  "backfire-madness": {
+    "heading": "Original CD tracklist",
+    "source": "https://open.spotify.com/album/1Fii4Djv6IAU7kvIhlGjRP",
+    "spotify": "https://open.spotify.com/album/1Fii4Djv6IAU7kvIhlGjRP",
+    "tracks": [
+      {
+        "title": "Instant black",
+        "duration": "03:21"
+      },
+      {
+        "title": "Backstabber",
+        "duration": "02:34"
+      },
+      {
+        "title": "The chosen one",
+        "duration": "03:12"
+      },
+      {
+        "title": "The spell",
+        "duration": "03:10"
+      },
+      {
+        "title": "In your dreams",
+        "duration": "02:24"
+      },
+      {
+        "title": "Rock bottom",
+        "duration": "03:32"
+      },
+      {
+        "title": "A broken heart",
+        "duration": "03:04"
+      },
+      {
+        "title": "Cradle to coffin",
+        "duration": "02:59"
+      },
+      {
+        "title": "God damn creep",
+        "duration": "02:22"
+      },
+      {
+        "title": "Bone to pick",
+        "duration": "04:00"
+      },
+      {
+        "title": "Declaration of shit",
+        "duration": "02:28"
+      },
+      {
+        "title": "The dark neighbor",
+        "duration": "03:02"
+      }
+    ]
+  },
+  "sundays": {
+    "source": "https://silentlab.net/release?a=sundays",
+    "tracks": [
+      {
+        "title": "Hey, Hey, Goodbye",
+        "duration": "3:01"
+      },
+      {
+        "title": "The Sea, You And Me",
+        "duration": "3:17"
+      },
+      {
+        "title": "Sailor's Waltz",
+        "duration": "4:21"
+      },
+      {
+        "title": "Twice As Old",
+        "duration": "2:34"
+      },
+      {
+        "title": "The Day We Spent In Spain",
+        "duration": "3:57"
+      }
+    ]
+  },
+  "meant-to-be-shared": {
+    "source": "https://fuzzpop.no/release?a=meant_to_be_shared",
+    "tracks": [
+      {
+        "title": "Fumes"
+      },
+      {
+        "title": "Illusion"
+      },
+      {
+        "title": "Got A Gun"
+      }
+    ]
+  },
+  "i-need-you-to-love-the-world": {
+    "tracks": [
+      {
+        "title": "I Need You To Love The World",
+        "duration": "3:49"
+      }
+    ]
+  },
+  "gritzmann": {
+    "tracks": [
+      {
+        "title": "Gritzmann",
+        "duration": "5:00"
+      }
+    ]
+  }
+}

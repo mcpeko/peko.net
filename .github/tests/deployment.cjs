@@ -153,17 +153,19 @@ test('Successful connection checks and dry runs never become upload baselines', 
   const github = { rest: { actions: methods }, paginate: async (method, options) => {
     if (apiFailure) throw new Error('API unavailable');
     if (method === methods.listWorkflowRuns) return [
-      { id: 3, event: 'workflow_dispatch', updated_at: '2026-11-05T13:00:00Z' },
-      { id: 2, event: 'workflow_dispatch', updated_at: '2026-11-05T12:00:00Z' },
-      { id: 1, event: 'push', head_sha: 'deployed', updated_at: '2026-11-05T11:00:00Z' }
+      { id: 3, head_sha: 'checked', conclusion: 'success' },
+      { id: 2, head_sha: 'previewed', conclusion: 'success' },
+      { id: 1, head_sha: 'deployed', conclusion: 'success' }
     ];
     assert.equal(method, methods.listJobsForWorkflowRun);
     return [{ steps: [{ name: 'Check connection or preview changes', conclusion: 'success' },
-      { name: 'Upload website files', conclusion: 'skipped' }] }];
+      { name: 'Upload website files', conclusion: options.run_id === 1 ? 'success' : 'skipped' }] }];
   }};
-  const execute = () => new AsyncFunction('github', 'context', 'core', script)(github,
+  const execute = () => new AsyncFunction('github', 'context', 'core', 'require', 'process', script)(github,
     { repo: { owner: 'owner', repo: 'site' }, ref: 'refs/heads/main', runId: 99 },
-    { info() {}, setOutput(key, value) { output = value; }, setFailed(value) { failure = value; } });
+    { info() {}, setOutput(key, value) { output = value; }, setFailed(value) { failure = value; } },
+    id => id === 'node:child_process' ? { execFileSync: () => 'head\nchecked\npreviewed\ndeployed\n' } : require(id),
+    { env: { GITHUB_WORKSPACE: root } });
   await execute();
   assert.equal(output, 'deployed');
   assert.equal(failure, undefined);
@@ -197,4 +199,24 @@ test('Read-only connection checks use SFTP and propagate transfer failures witho
   } finally {
     fs.rmdirSync(temporary);
   }
+});
+
+test('baseline uses the nearest successful ancestor that actually uploaded', async () => {
+  const { selectSuccessfulUpload } = require('../scripts/deploy-baseline.cjs');
+  const runs = [
+    { id: 1, head_sha: 'old', conclusion: 'success', updated_at: '2026-12-05' },
+    { id: 2, head_sha: 'recent', conclusion: 'success', updated_at: '2026-12-03' },
+    { id: 3, head_sha: 'head', conclusion: 'success' },
+    { id: 4, head_sha: 'head', conclusion: 'success' },
+    { id: 5, head_sha: 'other-branch', conclusion: 'success' },
+    { id: 6, head_sha: 'head', conclusion: 'failure' }
+  ];
+  const checked = [];
+  const found = await selectSuccessfulUpload(['head', 'recent', 'old'], runs, 3, async id => {
+    checked.push(id);
+    return [{ steps: [{ name: 'Upload website files', conclusion: id === 4 ? 'skipped' : 'success' }] }];
+  });
+  assert.equal(found.id, 2);
+  assert.deepEqual(checked, [4, 2]);
+  assert.equal(await selectSuccessfulUpload(['head'], runs, 3, async () => []), null);
 });

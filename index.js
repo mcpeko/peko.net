@@ -169,12 +169,8 @@ function resetSettings() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('input[name="release-type"]').forEach(input => {
-    input.addEventListener('change', () => {
-      document.querySelectorAll('[data-release-type]').forEach(entry => {
-        entry.hidden = input.value !== 'all' && entry.dataset.releaseType !== input.value;
-      });
-    });
+  document.querySelectorAll('.release-filter input[type="radio"]').forEach(input => {
+    input.addEventListener('change', () => input.form.requestSubmit());
   });
 
   const actions = {
