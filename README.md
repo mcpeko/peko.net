@@ -119,8 +119,8 @@ Bands uses photos from `/bands_photos`, displayed at 16:9. Silentlab uses a
 full-body crop of the original seaside photograph, with space around both band
 members. The original photograph and poster are preserved.
 Entries may include a `links` list of nonempty `label` values and HTTP(S) `url`
-values. Band names are plain headings. Bands provides website links for all four bands and verified Facebook
-and Spotify links for Silentlab and Howlin' of the Wolf.
+values. Band names are plain headings. Bands provides website and Facebook links for all four bands, plus
+Spotify links for Silentlab and Howlin' of the Wolf and a SoundCloud link for Arctica / Antarctica.
 Band links include small Website, Facebook, Spotify and SoundCloud icons.
 Arctica / Antarctica uses a PNG converted from the supplied Nikon RAW photo.
 Use PNG for new bitmap assets.
