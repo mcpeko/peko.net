@@ -128,7 +128,7 @@ h1 {
 
 footer {
   display: block;
-  margin: 20px auto 0;
+  margin: var(--section-gap) auto 0;
   max-width: var(--maxwidth);
   padding: 8px;
   padding-bottom: 32px;
@@ -894,4 +894,3 @@ footer .images {
 
 .pekosoft-launch h2 { margin: 0; }
 
-.label-feature + footer { margin-top: 22px; }
