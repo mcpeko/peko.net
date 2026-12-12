@@ -35,12 +35,6 @@ try {
 
   <section class="pekosoft-launch padded colored content-frame" aria-labelledby="pekosoft-launch-title">
     <h2 id="pekosoft-launch-title">Pekosoft is live!</h2>
-    <p>Pekosoft is free online audio tools.</p>
-    <p>Metronome. For keeping time.</p>
-    <p>BPM Calculator. For tempo calculations.</p>
-    <p>Tap Pad. For tapping tempo.</p>
-    <p>Turntable. For visualizing RPM.</p>
-    <p><a href="https://pekosoft.net/">pekosoft.net</a></p>
     <div class="pekosoft-launch-grid">
       <a href="https://pekosoft.net/"><img src="/img/pekosoft-launch/01-pekosoft-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="Pekosoft 2.0 (13-12-2026). Free online audio tools."></a>
       <a href="https://pekosoft.net/metronome"><img src="/img/pekosoft-launch/02-metronome-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="Metronome 1.0 (13-12-2026). For keeping time."></a>
