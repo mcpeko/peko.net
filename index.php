@@ -36,11 +36,11 @@ try {
   <section class="pekosoft-launch padded colored content-frame" aria-labelledby="pekosoft-launch-title">
     <h2 id="pekosoft-launch-title">Pekosoft is live!</h2>
     <div class="pekosoft-launch-grid">
-      <a href="https://pekosoft.net/"><img src="/img/pekosoft-launch/01-pekosoft-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="Pekosoft 2.0 (13-12-2026). Free online audio tools."></a>
-      <a href="https://pekosoft.net/metronome"><img src="/img/pekosoft-launch/02-metronome-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="Metronome 1.0 (13-12-2026). For keeping time."></a>
-      <a href="https://pekosoft.net/bpm_calculator"><img src="/img/pekosoft-launch/03-bpm-calculator-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="BPM Calculator 3.0 (13-12-2026). For tempo calculations."></a>
-      <a href="https://pekosoft.net/tap_pad"><img src="/img/pekosoft-launch/04-tap-pad-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="Tap Pad 1.0 (13-12-2026). For tapping tempo."></a>
-      <a href="https://pekosoft.net/turntable"><img src="/img/pekosoft-launch/05-turntable-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="Turntable 1.0 (13-12-2026). For visualizing RPM."></a>
+      <a href="https://pekosoft.net/" title="Pekosoft 2.0 (13-12-2026). Free online audio tools."><img src="/img/pekosoft-launch/01-pekosoft-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="Pekosoft 2.0 (13-12-2026). Free online audio tools."></a>
+      <a href="https://pekosoft.net/metronome" title="Metronome 1.0 (13-12-2026). For keeping time."><img src="/img/pekosoft-launch/02-metronome-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="Metronome 1.0 (13-12-2026). For keeping time."></a>
+      <a href="https://pekosoft.net/bpm_calculator" title="BPM Calculator 3.0 (13-12-2026). For tempo calculations."><img src="/img/pekosoft-launch/03-bpm-calculator-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="BPM Calculator 3.0 (13-12-2026). For tempo calculations."></a>
+      <a href="https://pekosoft.net/tap_pad" title="Tap Pad 1.0 (13-12-2026). For tapping tempo."><img src="/img/pekosoft-launch/04-tap-pad-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="Tap Pad 1.0 (13-12-2026). For tapping tempo."></a>
+      <a href="https://pekosoft.net/turntable" title="Turntable 1.0 (13-12-2026). For visualizing RPM."><img src="/img/pekosoft-launch/05-turntable-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="Turntable 1.0 (13-12-2026). For visualizing RPM."></a>
     </div>
   </section>
 
