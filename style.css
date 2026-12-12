@@ -123,8 +123,6 @@ body {
 }
 
 h1 {
-  font-size: 28px;
-  font-weight: bold;
   margin: 0px;
 }
 
@@ -267,7 +265,6 @@ a:visited {
 }
 
 .event-group-heading h2 {
-  font-size: 26px;
   margin: 0;
 }
 
@@ -284,7 +281,6 @@ a:visited {
 }
 
 .section-entry h2 {
-  font-size: 26px;
   margin: 0;
 }
 
@@ -786,7 +782,7 @@ footer .images {
 .release-cover { display: block; margin: 16px auto 0; max-width: 100%; width: fit-content; }
 .release-cover img { height: auto; max-width: 220px; width: 100%; }
 .release-copy { background: var(--grey1); margin: 0; min-width: 0; overflow-wrap: anywhere; padding: var(--text-panel-padding); }
-.release-copy h2 { font-size: 26px; margin: 0; }
+.release-copy h2 {  margin: 0; }
 .release-copy p { margin: 8px 0 0; }
 .release-list { grid-template-columns: minmax(0, 1fr); }
 .release-list .release-card { align-items: flex-start; display: flex; gap: 0; text-align: left; }
@@ -804,7 +800,7 @@ footer .images {
 .release-metadata dd { display: inline; margin: 0; }
 .release-metadata dt::after { content: ": "; }
 .release-tracklist { margin: 16px auto; max-width: 1024px; padding: 0 16px; text-align: left; }
-.release-tracklist h2 { font-size: 26px; }
+
 .release-tracklist li { overflow-wrap: anywhere; }
 .release-heading { gap: 8px; }
 .release-heading h1 { min-width: 0; overflow-wrap: anywhere; }
