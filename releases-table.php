@@ -25,7 +25,7 @@ if ($digitalOnly) {
     <thead>
       <tr>
         <?php foreach ($columns as $key => [$label, $sort]): ?>
-          <th scope="col" data-column-key="<?php echo $key; ?>"<?php if ($key === 'cover'): ?> data-table-photo-column<?php endif; ?><?php if ($sort === null): ?> class="sorttable_nosort"<?php else: ?> data-sort-type="<?php echo $sort; ?>"<?php endif; ?>>
+          <th scope="col" data-column-key="<?php echo $key; ?>"<?php if ($sort === null): ?> class="sorttable_nosort"<?php else: ?> data-sort-type="<?php echo $sort; ?>"<?php endif; ?>>
             <?php if ($sort === null): echo $label; else: ?><button type="button"><?php echo $label; ?></button><?php endif; ?>
           </th>
         <?php endforeach; ?>
@@ -34,7 +34,7 @@ if ($digitalOnly) {
     <tbody>
       <?php foreach ($visibleEntries as $entry): ?>
         <tr>
-          <td class="release-table-cover" data-table-photo>
+          <td class="release-table-cover">
             <?php if (isset($entry['image'])): ?><a href="<?php echo releaseUrl($entry, $catalogPath); ?>"><img src="<?php echo releaseEscape($entry['image']); ?>" alt="<?php echo releaseEscape($entry['title'] . ' cover'); ?>" loading="lazy" width="16" height="16"></a><?php endif; ?>
           </td>
           <td title="<?php echo releaseEscape($entry['title']); ?>"><a href="<?php echo releaseUrl($entry, $catalogPath); ?>"><?php echo releaseEscape('"' . $entry['title'] . '"'); ?></a></td>
