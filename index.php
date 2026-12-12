@@ -27,7 +27,7 @@ try {
 
   <?php require($_SERVER['DOCUMENT_ROOT'] . "/toc.php"); ?>
 
-  <div class="page-introduction padded center-on-medium-screen colored content-frame">
+  <div class="page-introduction padded colored content-frame site-intro">
     Hi. I'm MC Peko or DJ Peko or Ole Peko Sørensen. Most of the time I make lofi beats on my phone.
   </div>
 
