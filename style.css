@@ -780,7 +780,7 @@ footer .images {
 
 .release-card { min-width: 0; }
 .release-cover { display: block; margin: 16px auto 0; max-width: 100%; width: fit-content; }
-.release-cover img { height: auto; max-width: 220px; width: 100%; }
+.release-cover img { display: block; height: auto; max-width: 220px; width: 100%; }
 .release-copy { background: var(--grey1); margin: 0; min-width: 0; overflow-wrap: anywhere; padding: var(--text-panel-padding); }
 .release-copy h2 {  margin: 0; }
 .release-copy p { margin: 8px 0 0; }
