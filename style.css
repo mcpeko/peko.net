@@ -897,8 +897,15 @@ footer .images {
 .pekosoft-launch-grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  margin-top: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  margin: 16px auto 0;
+  max-width: 880px;
+}
+
+.pekosoft-launch-grid > a:first-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 500px);
 }
 
 .pekosoft-launch-grid a { display: block; min-width: 0; }
