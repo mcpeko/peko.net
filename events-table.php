@@ -12,7 +12,7 @@ $columns = [
   <table class="release-table event-table resizable-columns sortable" id="events-table">
     <thead><tr>
       <?php foreach ($columns as $key => [$label, $sort]): ?>
-        <th scope="col" data-column-key="<?php echo $key; ?>"<?php if ($sort === null): ?> class="sorttable_nosort"<?php else: ?> data-sort-type="<?php echo $sort; ?>"<?php endif; ?>>
+        <th scope="col" data-column-key="<?php echo $key; ?>"<?php if ($key === 'poster'): ?> data-table-photo-column<?php endif; ?><?php if ($sort === null): ?> class="sorttable_nosort"<?php else: ?> data-sort-type="<?php echo $sort; ?>"<?php endif; ?>>
           <?php if ($sort === null): echo $label; else: ?><button type="button"><?php echo $label; ?></button><?php endif; ?>
         </th>
       <?php endforeach; ?>
@@ -28,7 +28,7 @@ $columns = [
         $venueField = isset($metadata['venue']) ? 'venue' : 'location';
         ?>
         <tr>
-          <td class="release-table-cover"><a href="<?php echo $href; ?>" aria-label="<?php echo eventEscape($entry['title']); ?>">
+          <td class="release-table-cover" data-table-photo><a href="<?php echo $href; ?>" aria-label="<?php echo eventEscape($entry['title']); ?>">
             <?php if (isset($entry['image'])): ?>
               <img src="<?php echo eventEscape($entry['image']); ?>" alt="" loading="lazy" width="16" height="16">
             <?php else: ?>
