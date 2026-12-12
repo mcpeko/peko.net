@@ -29,7 +29,7 @@ try {
 
   <div class="page-introduction padded colored content-frame site-intro-frame">
     <div class="site-intro">
-      Hi. I'm MC Peko or DJ Peko or Ole Peko Sørensen. Most of the time I make lofi beats on my phone. Sometimes I'm a <a href="/movie_extra">background extra</a> in movies and series.
+      Hi. I'm MC Peko or DJ Peko or Ole Peko Sørensen. Most of the time I make <a href="/lofi">lofi beats</a> on my phone. Sometimes I'm a <a href="/movie_extra">background extra</a> in movies and series.
     </div>
   </div>
 
