@@ -33,7 +33,7 @@ try {
     </div>
   </div>
 
-  <section class="pekosoft-launch padded content-frame" aria-labelledby="pekosoft-launch-title">
+  <section class="pekosoft-launch colored content-frame" aria-labelledby="pekosoft-launch-title">
     <h2 id="pekosoft-launch-title">Pekosoft is live!</h2>
     <div class="release-grid">
       <?php foreach ([
