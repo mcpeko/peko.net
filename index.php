@@ -36,11 +36,41 @@ try {
   <section class="pekosoft-launch padded colored content-frame" aria-labelledby="pekosoft-launch-title">
     <h2 id="pekosoft-launch-title">Pekosoft is live!</h2>
     <div class="pekosoft-launch-grid">
-      <a href="https://pekosoft.net/" title="Pekosoft 2.0 (13-12-2026). Free online audio tools."><img src="/img/pekosoft-launch/01-pekosoft-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="Pekosoft 2.0 (13-12-2026). Free online audio tools."></a>
-      <a href="https://pekosoft.net/metronome" title="Metronome 1.0 (13-12-2026). For keeping time."><img src="/img/pekosoft-launch/02-metronome-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="Metronome 1.0 (13-12-2026). For keeping time."></a>
-      <a href="https://pekosoft.net/bpm_calculator" title="BPM Calculator 3.0 (13-12-2026). For tempo calculations."><img src="/img/pekosoft-launch/03-bpm-calculator-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="BPM Calculator 3.0 (13-12-2026). For tempo calculations."></a>
-      <a href="https://pekosoft.net/tap_pad" title="Tap Pad 1.0 (13-12-2026). For tapping tempo."><img src="/img/pekosoft-launch/04-tap-pad-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="Tap Pad 1.0 (13-12-2026). For tapping tempo."></a>
-      <a href="https://pekosoft.net/turntable" title="Turntable 1.0 (13-12-2026). For visualizing RPM."><img src="/img/pekosoft-launch/05-turntable-13-dec.png" width="2160" height="2160" loading="lazy" decoding="async" alt="Turntable 1.0 (13-12-2026). For visualizing RPM."></a>
+      <a class="pekosoft-launch-card" href="https://pekosoft.net/" title="Pekosoft 2.0 (13-12-2026). Free online audio tools.">
+        <svg class="pekosoft-launch-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <use href="/icons.svg#software"></use>
+        </svg>
+        <strong class="pekosoft-launch-version">Pekosoft 2.0 (13-12-2026)</strong>
+        <span class="pekosoft-launch-description">Free online audio tools.</span>
+      </a>
+      <a class="pekosoft-launch-card" href="https://pekosoft.net/metronome" title="Metronome 1.0 (13-12-2026). For keeping time.">
+        <svg class="pekosoft-launch-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <use href="/icons.svg#metronome"></use>
+        </svg>
+        <strong class="pekosoft-launch-version">Metronome 1.0 (13-12-2026)</strong>
+        <span class="pekosoft-launch-description">For keeping time.</span>
+      </a>
+      <a class="pekosoft-launch-card" href="https://pekosoft.net/bpm_calculator" title="BPM Calculator 3.0 (13-12-2026). For tempo calculations.">
+        <svg class="pekosoft-launch-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <use href="/icons.svg#bpm_calculator"></use>
+        </svg>
+        <strong class="pekosoft-launch-version">BPM Calculator 3.0 (13-12-2026)</strong>
+        <span class="pekosoft-launch-description">For tempo calculations.</span>
+      </a>
+      <a class="pekosoft-launch-card" href="https://pekosoft.net/tap_pad" title="Tap Pad 1.0 (13-12-2026). For tapping tempo.">
+        <svg class="pekosoft-launch-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <use href="/icons.svg#tap_pad"></use>
+        </svg>
+        <strong class="pekosoft-launch-version">Tap Pad 1.0 (13-12-2026)</strong>
+        <span class="pekosoft-launch-description">For tapping tempo.</span>
+      </a>
+      <a class="pekosoft-launch-card" href="https://pekosoft.net/turntable" title="Turntable 1.0 (13-12-2026). For visualizing RPM.">
+        <svg class="pekosoft-launch-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <use href="/icons.svg#turntable"></use>
+        </svg>
+        <strong class="pekosoft-launch-version">Turntable 1.0 (13-12-2026)</strong>
+        <span class="pekosoft-launch-description">For visualizing RPM.</span>
+      </a>
     </div>
   </section>
 

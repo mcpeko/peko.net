@@ -903,5 +903,43 @@ footer .images {
 
 .label-feature + footer { margin-top: 22px; }
 
-.pekosoft-launch-grid a { display: block; min-width: 0; }
-.pekosoft-launch-grid img { display: block; height: auto; width: 100%; }
+.pekosoft-launch-card {
+  aspect-ratio: 1;
+  background: #222;
+  color: #fff;
+  container-type: inline-size;
+  display: block;
+  min-width: 0;
+  position: relative;
+}
+
+.pekosoft-launch-icon {
+  display: block;
+  fill: #000;
+  height: auto;
+  left: 11.625%;
+  position: absolute;
+  top: 4%;
+  width: 76.75%;
+}
+
+.pekosoft-launch-version,
+.pekosoft-launch-description {
+  display: block;
+  left: 0;
+  line-height: 1.2;
+  position: absolute;
+  width: 100%;
+}
+
+.pekosoft-launch-version {
+  bottom: 10%;
+  color: #0080ff;
+  font-size: 3.52cqi;
+}
+
+.pekosoft-launch-description {
+  bottom: 4%;
+  color: #fff;
+  font-size: 2.73cqi;
+}
