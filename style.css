@@ -885,3 +885,22 @@ footer .images {
 .event-page .entry-text { margin-top: 16px; }
 .event-page .entry-cover-link { display: block; width: fit-content; margin-inline: auto; }
 .event-page .entry-cover { width: auto; max-width: 100%; max-height: 80vh; margin-inline: auto; }
+
+.pekosoft-launch {
+  margin: 16px auto;
+  max-width: var(--maxwidth);
+  text-align: center;
+}
+
+.pekosoft-launch h2 { margin: 0; }
+.pekosoft-launch p { margin: 8px 0 0; }
+
+.pekosoft-launch-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  margin-top: 16px;
+}
+
+.pekosoft-launch-grid a { display: block; min-width: 0; }
+.pekosoft-launch-grid img { display: block; height: auto; width: 100%; }
