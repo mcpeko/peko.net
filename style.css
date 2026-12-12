@@ -780,14 +780,14 @@ footer .images {
 
 .release-card { min-width: 0; }
 .release-cover { display: block; margin: 16px auto 0; max-width: 100%; width: fit-content; }
-.release-cover img { display: block; height: auto; max-width: 220px; width: 100%; }
+.release-cover :is(img, svg) { display: block; height: auto; max-width: 220px; width: 100%; }
 .release-copy { background: var(--grey1); margin: 0; min-width: 0; overflow-wrap: anywhere; padding: var(--text-panel-padding); }
 .release-copy h2 {  margin: 0; }
 .release-copy p { margin: 8px 0 0; }
 .release-list { grid-template-columns: minmax(0, 1fr); }
 .release-list .release-card { align-items: flex-start; display: flex; gap: 0; text-align: left; }
 .release-list .release-cover { flex: 0 1 200px; margin: 16px 0 16px 16px; min-width: 0; width: 200px; }
-.release-list .release-cover img { max-width: 100%; }
+.release-list .release-cover :is(img, svg) { max-width: 100%; }
 .release-list .release-copy { flex: 1; margin: 0; }
 .release-page { margin: 16px auto; max-width: var(--maxwidth); padding: 16px; width: 100%; }
 .release-page > p { margin: 8px 0 0; }
@@ -812,7 +812,7 @@ footer .images {
 
 @media (max-width: 799px) {
   .release-cover, .release-list .release-cover { margin: 0 auto; width: 100%; }
-  .release-cover img, .release-list .release-cover img { max-width: none; width: 100%; }
+  .release-cover img, .release-list .release-cover :is(img, svg) { max-width: none; width: 100%; }
   .release-list .release-card { display: block; }
   .release-page { padding: 16px 0; }
   .release-full-cover { margin: 0 auto; max-width: none; width: 100%; }
@@ -894,52 +894,4 @@ footer .images {
 
 .pekosoft-launch h2 { margin: 0; }
 
-.pekosoft-launch-grid {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
-  margin: 16px auto 0;
-}
-
 .label-feature + footer { margin-top: 22px; }
-
-.pekosoft-launch-card {
-  aspect-ratio: 1;
-  background: #222;
-  color: #fff;
-  container-type: inline-size;
-  display: block;
-  min-width: 0;
-  position: relative;
-}
-
-.pekosoft-launch-icon {
-  display: block;
-  fill: #000;
-  height: auto;
-  left: 11.625%;
-  position: absolute;
-  top: 4%;
-  width: 76.75%;
-}
-
-.pekosoft-launch-version,
-.pekosoft-launch-description {
-  display: block;
-  left: 0;
-  line-height: 1.2;
-  position: absolute;
-  width: 100%;
-}
-
-.pekosoft-launch-version {
-  bottom: 10%;
-  color: #0080ff;
-  font-size: 3.52cqi;
-}
-
-.pekosoft-launch-description {
-  bottom: 4%;
-  color: #fff;
-  font-size: 2.73cqi;
-}

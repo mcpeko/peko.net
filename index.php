@@ -33,44 +33,28 @@ try {
     </div>
   </div>
 
-  <section class="pekosoft-launch padded colored content-frame" aria-labelledby="pekosoft-launch-title">
+  <section class="pekosoft-launch padded content-frame" aria-labelledby="pekosoft-launch-title">
     <h2 id="pekosoft-launch-title">Pekosoft is live!</h2>
-    <div class="pekosoft-launch-grid">
-      <a class="pekosoft-launch-card" href="https://pekosoft.net/" title="Pekosoft 2.0 (13-12-2026). Free online audio tools.">
-        <svg class="pekosoft-launch-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
-          <use href="/icons.svg#software"></use>
-        </svg>
-        <strong class="pekosoft-launch-version">Pekosoft 2.0 (13-12-2026)</strong>
-        <span class="pekosoft-launch-description">Free online audio tools.</span>
-      </a>
-      <a class="pekosoft-launch-card" href="https://pekosoft.net/metronome" title="Metronome 1.0 (13-12-2026). For keeping time.">
-        <svg class="pekosoft-launch-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
-          <use href="/icons.svg#metronome"></use>
-        </svg>
-        <strong class="pekosoft-launch-version">Metronome 1.0 (13-12-2026)</strong>
-        <span class="pekosoft-launch-description">For keeping time.</span>
-      </a>
-      <a class="pekosoft-launch-card" href="https://pekosoft.net/bpm_calculator" title="BPM Calculator 3.0 (13-12-2026). For tempo calculations.">
-        <svg class="pekosoft-launch-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
-          <use href="/icons.svg#bpm_calculator"></use>
-        </svg>
-        <strong class="pekosoft-launch-version">BPM Calculator 3.0 (13-12-2026)</strong>
-        <span class="pekosoft-launch-description">For tempo calculations.</span>
-      </a>
-      <a class="pekosoft-launch-card" href="https://pekosoft.net/tap_pad" title="Tap Pad 1.0 (13-12-2026). For tapping tempo.">
-        <svg class="pekosoft-launch-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
-          <use href="/icons.svg#tap_pad"></use>
-        </svg>
-        <strong class="pekosoft-launch-version">Tap Pad 1.0 (13-12-2026)</strong>
-        <span class="pekosoft-launch-description">For tapping tempo.</span>
-      </a>
-      <a class="pekosoft-launch-card" href="https://pekosoft.net/turntable" title="Turntable 1.0 (13-12-2026). For visualizing RPM.">
-        <svg class="pekosoft-launch-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
-          <use href="/icons.svg#turntable"></use>
-        </svg>
-        <strong class="pekosoft-launch-version">Turntable 1.0 (13-12-2026)</strong>
-        <span class="pekosoft-launch-description">For visualizing RPM.</span>
-      </a>
+    <div class="release-grid">
+      <?php foreach ([
+        ['index', '', 'Pekosoft 2.0', 'Free online audio tools.'],
+        ['metronome', 'metronome', 'Metronome 1.0', 'For keeping time.'],
+        ['bpm_calculator', 'bpm_calculator', 'BPM Calculator 3.0', 'For tempo calculations.'],
+        ['tap_pad', 'tap_pad', 'Tap Pad 1.0', 'For tapping tempo.'],
+        ['turntable', 'turntable', 'Turntable 1.0', 'For visualizing RPM.'],
+      ] as [$icon, $slug, $version, $description]): ?>
+        <article class="release-card colored">
+          <a class="release-cover" href="https://pekosoft.net/<?= $slug ?>" title="<?= $version ?> (13-12-2026). <?= $description ?>" aria-label="<?= $version ?>">
+            <svg width="220" height="220" viewBox="0 0 512 512" fill="#000" aria-hidden="true" focusable="false">
+              <use href="/icons.svg#<?= $icon ?>"></use>
+            </svg>
+          </a>
+          <div class="release-copy">
+            <h2><a href="https://pekosoft.net/<?= $slug ?>"><?= $version ?> (13-12-2026)</a></h2>
+            <p><?= $description ?></p>
+          </div>
+        </article>
+      <?php endforeach; ?>
     </div>
   </section>
 
