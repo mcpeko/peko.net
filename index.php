@@ -50,7 +50,7 @@ try {
             </svg>
           </a>
           <div class="release-copy">
-            <h3><a href="https://pekosoft.net/<?= $slug ?>"><?= $version ?> <span class="release-date">(13-12-2026)</span></a></h3>
+            <h3><a href="https://pekosoft.net/<?= $slug ?>"><?= $version ?><br>(13-12-2026)</a></h3>
             <p><?= $description ?></p>
           </div>
         </article>
