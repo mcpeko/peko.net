@@ -886,11 +886,55 @@ footer .images {
 .event-page .entry-cover-link { display: block; width: fit-content; margin-inline: auto; }
 .event-page .entry-cover { width: auto; max-width: 100%; max-height: 80vh; margin-inline: auto; }
 
-.pekosoft-launch {
+.launch-section {
   margin: 16px auto;
   max-width: var(--maxwidth);
   text-align: center;
 }
 
-.pekosoft-launch h2 { margin: 0; }
+.launch-section > h2 {
+  margin: 0;
+  padding: 8px var(--text-panel-padding);
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.launch-section .release-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 16px 0 0;
+}
+
+.launch-section .release-card {
+  flex: 0 1 260px;
+  padding: 0 var(--text-panel-padding) 16px;
+}
+
+.launch-section .release-cover {
+  margin: 0 auto 16px;
+  width: min(100%, 180px);
+}
+
+.launch-section .release-cover svg {
+  fill: var(--black);
+}
+
+.launch-section .release-cover:hover svg {
+  opacity: 0.8;
+}
+
+.launch-section .release-copy {
+  padding: 0;
+}
+
+.launch-section h3 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.launch-section .release-date {
+  display: block;
+}
 

@@ -33,8 +33,8 @@ try {
     </div>
   </div>
 
-  <section class="pekosoft-launch colored content-frame" aria-labelledby="pekosoft-launch-title">
-    <h2 id="pekosoft-launch-title">Pekosoft is live!</h2>
+  <section class="launch-section colored content-frame" aria-labelledby="launch-title">
+    <h2 id="launch-title">Pekosoft is live!</h2>
     <div class="release-grid">
       <?php foreach ([
         ['index', '', 'Pekosoft 2.0', 'Free online audio tools.'],
@@ -45,12 +45,12 @@ try {
       ] as [$icon, $slug, $version, $description]): ?>
         <article class="release-card colored">
           <a class="release-cover" href="https://pekosoft.net/<?= $slug ?>" title="<?= $version ?> (13-12-2026). <?= $description ?>" aria-label="<?= $version ?>">
-            <svg width="220" height="220" viewBox="0 0 512 512" fill="#000" aria-hidden="true" focusable="false">
+            <svg width="180" height="180" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
               <use href="/icons.svg#<?= $icon ?>"></use>
             </svg>
           </a>
           <div class="release-copy">
-            <h2><a href="https://pekosoft.net/<?= $slug ?>"><?= $version ?> (13-12-2026)</a></h2>
+            <h3><a href="https://pekosoft.net/<?= $slug ?>"><?= $version ?> <span class="release-date">(13-12-2026)</span></a></h3>
             <p><?= $description ?></p>
           </div>
         </article>

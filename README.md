@@ -83,6 +83,12 @@ The homepage keeps the personal introduction and shows the next upcoming event;
 full content is on the corresponding section pages.
 The homepage also displays the linked Fuzz Pop logo and artist label credit,
 matching Silentlab's label feature.
+The "Pekosoft is live!" section wraps its cards to the available content width,
+including with both sidebars open, and centres incomplete rows. Launch artwork
+is capped at 180px and remains black in both interface themes. Release dates
+appear below the linked
+names, with functional descriptions kept separate. Other release grids retain
+their existing presentation.
 
 On phones, section artwork fills the page width while record text retains
 its padding. Desktop entries keep their side-by-side layout.
